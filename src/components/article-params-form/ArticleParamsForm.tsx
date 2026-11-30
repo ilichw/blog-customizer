@@ -45,7 +45,7 @@ export const ArticleParamsForm = ({
   useEffect(() => setArticleStyles(articleState), [articleState]);
 
   return (
-    <>
+    <div onClick={(e) => e.stopPropagation()}>
       <ArrowButton isOpen={isOpen} onClick={onClick} />
       <aside className={clsx(styles.container, isOpen && styles.container_open)}>
         <form
@@ -104,6 +104,6 @@ export const ArticleParamsForm = ({
           </div>
         </form>
       </aside>
-    </>
+    </div>
   );
 };

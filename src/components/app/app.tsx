@@ -26,6 +26,7 @@ export const App = (): React.JSX.Element => {
           '--bg-color': articleState.backgroundColor.value,
         } as CSSProperties
       }
+      onClick={() => isOpen && setIsOpen(false)}
     >
       <ArticleParamsForm
         isOpen={isOpen}
