@@ -9,10 +9,7 @@ import { Article } from '../article/Article';
 import styles from './app.module.scss';
 
 export const App = (): React.JSX.Element => {
-  const [isOpen, setIsOpen] = useState(false);
   const [articleState, setArticleState] = useState(defaultArticleState);
-
-  const toggle = (): void => setIsOpen(isOpen ? false : true);
 
   return (
     <main
@@ -26,14 +23,11 @@ export const App = (): React.JSX.Element => {
           '--bg-color': articleState.backgroundColor.value,
         } as CSSProperties
       }
-      onClick={() => isOpen && setIsOpen(false)}
     >
       <ArticleParamsForm
-        isOpen={isOpen}
-        onClick={toggle}
         articleState={articleState}
         onSave={setArticleState}
-        onCancel={() => setArticleState(defaultArticleState)}
+        onCancel={() => setArticleState({ ...defaultArticleState })}
       />
       <Article />
     </main>
