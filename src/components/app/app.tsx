@@ -25,7 +25,6 @@ export const App = (): React.JSX.Element => {
       }
     >
       <ArticleParamsForm
-        articleState={articleState}
         onSave={setArticleState}
         onCancel={() => setArticleState({ ...defaultArticleState })}
       />

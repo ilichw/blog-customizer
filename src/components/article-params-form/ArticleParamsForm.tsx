@@ -20,21 +20,20 @@ import { Button } from 'src/ui/button';
 import styles from './ArticleParamsForm.module.scss';
 
 type ArticleParamsFormProps = {
-  articleState: ArticleStateType;
   onSave: (data: ArticleStateType) => void;
   onCancel: () => void;
 };
 
 export const ArticleParamsForm = ({
-  articleState,
   onSave,
   onCancel,
 }: ArticleParamsFormProps): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false);
-  const [articleStyles, setArticleStyles] = useState<ArticleStateType>(articleState);
+  const [articleStyles, setArticleStyles] =
+    useState<ArticleStateType>(defaultArticleState);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const toggle = (): void => setIsOpen(isOpen ? false : true);
+  const toggle = (): void => setIsOpen((previousIsOpen) => !previousIsOpen);
 
   const createFieldChangeHandler =
     (field: keyof ArticleStateType) =>
@@ -44,8 +43,6 @@ export const ArticleParamsForm = ({
         [field]: value,
       }));
     };
-
-  useEffect((): void => setArticleStyles(articleState), [articleState]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -64,10 +61,7 @@ export const ArticleParamsForm = ({
   return (
     <div ref={rootRef}>
       <ArrowButton isOpen={isOpen} onClick={toggle} />
-      <aside
-        className={clsx(styles.container, isOpen && styles.container_open)}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <aside className={clsx(styles.container, isOpen && styles.container_open)}>
         <form
           className={styles.form}
           onSubmit={(e) => {
